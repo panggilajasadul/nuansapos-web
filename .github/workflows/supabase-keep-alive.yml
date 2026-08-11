@@ -2,8 +2,8 @@ name: Supabase Keep Alive
 
 on:
   schedule:
-    # Jalan setiap 3 hari sekali jam 00:00 UTC
-    - cron: '0 0 */3 * *'
+    # Jalan setiap hari jam 00:00 UTC (07:00 WIB)
+    - cron: '0 0 * * *'
   workflow_dispatch: # Bisa di-trigger manual dari GitHub UI
 
 jobs:
