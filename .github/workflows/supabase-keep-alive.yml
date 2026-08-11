@@ -10,9 +10,11 @@ jobs:
   ping-supabase:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Supabase REST API
+      - name: Query Supabase Database (Real DB Activity)
         run: |
-          curl -s -X GET "https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co/rest/v1/" \
+          echo "Executing real database query on Supabase..."
+          curl -s -X GET "https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co/rest/v1/licenses?select=id&limit=1" \
             -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
             -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
+          echo "Database query completed successfully."
 
