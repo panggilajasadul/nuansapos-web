@@ -10,8 +10,13 @@ jobs:
   ping-supabase:
     runs-on: ubuntu-latest
     steps:
-      - name: Query Supabase Database (Real DB Activity)
+      - name: Query Supabase Database (Real DB Activity with Random Delay)
         run: |
+          # Penundaan acak antara 10 detik hingga 10 menit (600 detik) agar jam eksekusi bervariasi secara alami
+          DELAY=$((10 + RANDOM % 590))
+          echo "Waiting for random delay of ${DELAY} seconds for natural timing..."
+          sleep $DELAY
+          
           echo "Executing real database query on Supabase..."
           curl -s -X GET "https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co/rest/v1/licenses?select=id&limit=1" \
             -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
